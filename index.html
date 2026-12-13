@@ -250,6 +250,31 @@
     .card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
     .tag { font-size: 11px; padding: 2px 6px; border-radius: 5px; background: #f1f5f9; color: #334155; font-weight: 500; }
     .tag-green { background: #ecfdf5; color: #047857; }
+    .tag-food { background: #fff7ed; color: #c2410c; font-weight: 700; }
+
+    .stop-card.is-food {
+      background: #fffaf5;
+      border-color: #fed7aa;
+    }
+    .stop-card.is-food.active {
+      background: #fff7ed;
+      border-color: #ea580c;
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.16);
+    }
+
+    .food-panel {
+      display: none; flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 12px 12px calc(18px + var(--safe-bottom)); gap: 12px; flex-direction: column;
+    }
+    .food-panel.show { display: flex; }
+    .avoid-item {
+      background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px;
+      padding: 9px 10px; margin-top: 8px; font-size: 12px; line-height: 1.5; color: #7f1d1d;
+    }
+    .rec-food-item {
+      background: #fff; border: 1px solid #fed7aa; border-radius: 12px;
+      padding: 10px; margin-top: 8px; font-size: 12px; line-height: 1.5;
+    }
 
     .card-tip {
       font-size: 12px; color: #475569; line-height: 1.45;
@@ -435,7 +460,8 @@
 
       .workspace.mode-map .sidebar { height: 152px; }
       .workspace.mode-map .card-list,
-      .workspace.mode-map .budget-panel { display: none !important; }
+      .workspace.mode-map .budget-panel,
+      .workspace.mode-map .food-panel { display: none !important; }
       .workspace.mode-map .mobile-mini-card { display: flex; }
 
       .workspace.mode-list .sidebar { height: 83%; }
@@ -494,6 +520,7 @@
       <button class="tab-btn d1" data-tab="day1"><span class="tab-dot" style="background:var(--d1);"></span>D1 周四</button>
       <button class="tab-btn d2" data-tab="day2"><span class="tab-dot" style="background:var(--d2);"></span>D2 周五</button>
       <button class="tab-btn d3" data-tab="day3"><span class="tab-dot" style="background:var(--d3);"></span>D3 周六</button>
+      <button class="tab-btn" data-tab="food">🍜 吃啥/避雷</button>
       <button class="tab-btn" data-tab="budget">🏨 酒店预算</button>
     </nav>
   </header>
@@ -518,6 +545,71 @@
       </div>
 
       <div class="card-list" id="cardList"></div>
+
+      <!-- Food Red/Black List Panel -->
+      <div class="food-panel" id="foodPanel">
+        <div class="box" style="background:#fffaf5;border-color:#fed7aa;">
+          <strong style="font-size:14px;color:#9a3412;">✅ 红榜 · 本次行程已插入的 6 家严选餐厅</strong>
+          <p style="font-size:12px;color:#64748b;margin-top:3px;">结合大众点评必吃榜/高分榜与小红书本地口碑筛选，全部就在每天顺路线上，零绕路！</p>
+
+          <div class="rec-food-item">
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px;">
+              <span>D1 晚餐 · 天棒老火锅（得意世界店）</span><span style="color:#c2410c;">人均 ¥85–100</span>
+            </div>
+            <p style="color:#475569;margin:3px 0 6px;">较场口地铁口150m。牛油厚重越煮越香，比珮姐少排很多队！<strong>必点</strong>：先卤后烤烤猪蹄、鲜毛肚、现炸酥肉（外地人点微辣/微微辣）。</p>
+            <button class="btn-amap" onclick="promptAmapNav('天棒老火锅(解放碑得意世界店)',29.5554,106.5746,'2')">📍 高德地图导航</button>
+          </div>
+
+          <div class="rec-food-item">
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px;">
+              <span>D2 早餐 · 十八梯邓凳面（解放碑总店）</span><span style="color:#c2410c;">人均 ¥15–22</span>
+            </div>
+            <p style="color:#475569;margin:3px 0 6px;">必吃榜老字号，早上8:40错峰吃面条最劲道！<strong>必点</strong>：招牌豌杂面、红烧牛肉面（替代小红书公认踩雷的花市豌杂面总店）。</p>
+            <button class="btn-amap" onclick="promptAmapNav('十八梯邓凳面(解放碑店)',29.5521,106.5731,'2')">📍 高德地图导航</button>
+          </div>
+
+          <div class="rec-food-item">
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px;">
+              <span>D2 午餐 · 李子坝梁山鸡（公园二鸡哥店）</span><span style="color:#c2410c;">人均 ¥75–90</span>
+            </div>
+            <p style="color:#475569;margin:3px 0 6px;">李子坝正街60号，周五11:45错峰免排2小时大队！药膳红汤不燥，<strong>必点</strong>：梁山鸡小锅+吸满汤汁的奶油芋儿与魔芋（一定嘱咐微微辣）。</p>
+            <button class="btn-amap" onclick="promptAmapNav('李子坝梁山鸡(公园二鸡哥店)',29.5542,106.5396,'2')">📍 高德地图导航</button>
+          </div>
+
+          <div class="rec-food-item">
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px;">
+              <span>D2 晚餐 · 聂发财重庆江湖菜（大同巷店）</span><span style="color:#c2410c;">人均 ¥70–85</span>
+            </div>
+            <p style="color:#475569;margin:3px 0 6px;">解放碑老筒子楼烟火气江湖菜，比排200桌的杨记隆府更地道划算！<strong>必点</strong>：非遗麻辣/青花椒来凤鱼、山城辣子鸡、手工红糖糍粑。</p>
+            <button class="btn-amap" onclick="promptAmapNav('聂发财重庆江湖菜(解放碑店)',29.556079,106.572327,'2')">📍 高德地图导航</button>
+          </div>
+
+          <div class="rec-food-item">
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px;">
+              <span>D3 午餐 · 福煲砂锅（龙门浩/下浩里店）</span><span style="color:#c2410c;">人均 ¥65–80</span>
+            </div>
+            <p style="color:#475569;margin:3px 0 6px;">龙门浩老街69-71号，降温天2–6°C吃咕嘟冒泡的热砂锅超治愈！<strong>必点</strong>：招牌肥肠砂锅、香辣鸡煲（老街还可顺路喝<strong>悟饮门盖碗咖啡</strong>）。</p>
+            <button class="btn-amap" onclick="promptAmapNav('福煲砂锅(龙门浩老街店)',29.5567,106.5951,'2')">📍 高德地图导航</button>
+          </div>
+
+          <div class="rec-food-item">
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px;">
+              <span>D3 返程前 · 朱氏胖子烂火锅（临江路总店）</span><span style="color:#c2410c;">人均 ¥80–95</span>
+            </div>
+            <p style="color:#475569;margin:3px 0 6px;">洪崖洞码头步行5分钟，90年代本地老字号！<strong>必点</strong>：一抿脱骨招牌烂鸡爪、屠场毛肚（若航班早于20:00可改在较场口快吃碗小面）。</p>
+            <button class="btn-amap" onclick="promptAmapNav('朱氏胖子烂火锅(洪崖洞店)',29.5612,106.5772,'2')">📍 高德地图导航</button>
+          </div>
+        </div>
+
+        <div class="box" style="background:#fff;border-color:#fecaca;">
+          <strong style="font-size:14px;color:#991b1b;">❌ 黑榜 · 大众点评 &amp; 小红书高频避雷清单</strong>
+          <div class="avoid-item"><strong>1. 洪崖洞景区内“高空江景火锅”</strong>：人均¥150–200+、排队久、锅底偏工业化。牢记“洪崖洞只拍照，吃饭走10分钟去巷子里”。</div>
+          <div class="avoid-item"><strong>2. 花市豌杂面（解放碑总店）</strong>：小红书公认游客税重灾区，吐槽面坨价贵态度差，改吃早场十八梯邓凳面或居民区满座老面馆。</div>
+          <div class="avoid-item"><strong>3. 八一好吃街流水线摊位</strong>：按两卖的切片水果、烤鱿鱼、普通烤串性价比极低；路过只尝一碗<strong>好又来酸辣粉（约¥10）</strong>即可，不当正餐。</div>
+          <div class="avoid-item"><strong>4. 饭点排2–3小时的网红总店</strong>：如珮姐总店、杨记隆府（出品稳但排队太耗3天时间）；瓜西西则偏重拍照和甜品，锅底本身一般。</div>
+          <div class="avoid-item"><strong>5. 景区散装底料 &amp; 亮红“金西梅”</strong>：买火锅底料请去大超市买<strong>桥头 / 秋霞 / 周君记</strong>正装，远离路边高价切果与色素金西梅。</div>
+        </div>
+      </div>
 
       <div class="budget-panel" id="budgetPanel">
         <div class="box">
@@ -609,9 +701,10 @@
         <button class="layer-btn" id="btnFit">🎯 居中</button>
       </div>
       <div class="map-legend">
-        <span class="leg-item"><span class="leg-dot" style="background:var(--d1);"></span>D1 渝中核心夜景</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--d1);"></span>D1 渝中夜景</span>
         <span class="leg-item"><span class="leg-dot" style="background:var(--d2);"></span>D2 穿楼+老街</span>
-        <span class="leg-item"><span class="leg-dot" style="background:var(--d3);"></span>D3 南岸+小渡返杭</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--d3);"></span>D3 南岸+小渡</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#ea580c;"></span>🍽️ 必吃餐厅</span>
       </div>
     </main>
   </div>
@@ -718,14 +811,32 @@
             img: 'images/05_theatre_pano.jpg',
             slope: '跨江平桥', transit: '走千厮门大桥人行道12分钟下桥即达江滩；地铁6号线大剧院→小什字1站返程',
             crowd: '【反卷机位】嘉陵江对岸开阔拍“洪崖洞+千厮门大桥+江面倒影”全景，比挤洪崖洞楼下舒服十倍！',
-            food: '1站地铁回渝中，吃居民区社区老火锅（微辣 + 香油蒜泥碟解辣）。'
+            food: '拍完直接坐1站6号线回较场口吃第一顿地道老火锅！'
+          },
+          {
+            id: 'd1-f1', tag: '吃', isFood: true, price: '人均 ¥85–100',
+            name: '晚餐 · 天棒老火锅（得意世界店）', navName: '天棒老火锅(解放碑得意世界店)', navMode: '2',
+            lat: 29.5554, lng: 106.5746, time: '19:40', stay: '1.5小时',
+            img: 'images/20_hotpot.jpg',
+            slope: '🍲 大众点评高分', transit: '渝中区得意世界C区2层（较场口地铁10A口150m，距酒店步行3分钟）',
+            crowd: '【避雷洪崖洞景观点 & 排3小时的珮姐】本地人扎堆的厚重牛油老火锅，周四晚等位友好，不靠营销靠锅底香！',
+            food: '必点：先卤后烤烤猪蹄（软糯化渣）、鲜毛肚、现炸酥肉 + 冰汤圆/唯怡豆奶解辣（外地人一定点微辣/微微辣！）。'
           }
         ]
       },
       day2: {
         id: 'day2', label: 'Day 2 · 12.18 周五（阴有小雨 6–9°C）', short: 'D2', color: '#e11d48',
-        desc: '顺坡下山不废腿：鹅岭二厂↓李子坝穿楼 → 室内三峡馆躲雨+人民大礼堂 → 山城巷↓十八梯 → 来福士夜',
+        desc: '早吃邓凳面 → 鹅岭二厂↓李子坝(梁山鸡) → 室内三峡馆躲雨+大礼堂 → 山城巷↓十八梯 → 聂发财江湖菜',
         stops: [
+          {
+            id: 'd2-f0', tag: '早', isFood: true, price: '人均 ¥15–22',
+            name: '早餐 · 十八梯邓凳面（解放碑总店）', navName: '十八梯邓凳面(解放碑店)', navMode: '2',
+            lat: 29.5521, lng: 106.5731, time: '08:40', stay: '30分钟',
+            img: 'images/20b_xiaomian.jpg',
+            slope: '🍜 必吃榜老字号', transit: '距较场口酒店步行约4分钟，吃完直接门口打车上鹅岭二厂',
+            crowd: '【避雷小红书狂吐槽的花市豌杂面总店】早场8:40错峰人少、面条劲道不坨，豌豆化渣杂酱极香！',
+            food: '必点：招牌豌杂面、红烧牛肉面（可提前嘱咐师傅“微辣少油”）。'
+          },
           {
             id: 'd2-1', tag: '1', name: '鹅岭二厂文创公园', navName: '鹅岭二厂文创公园', navMode: '0',
             lat: 29.550800, lng: 106.539600, time: '09:30', stay: '1.3小时',
@@ -736,15 +847,24 @@
           },
           {
             id: 'd2-2', tag: '2', name: '李子坝轻轨穿楼观景平台', navName: '李子坝轻轨穿楼观景平台', navMode: '2',
-            lat: 29.552872, lng: 106.537630, time: '11:00', stay: '50分钟',
+            lat: 29.552872, lng: 106.537630, time: '10:55', stay: '45分钟',
             img: 'images/07_liziba.jpg',
             slope: '全程顺坡下山 ↓', transit: '从二厂走三层马路一路下坡步行15分钟直达，轻松不费腿！',
             crowd: '重庆最出圈代表地标！避开正午旅行团；沿侧边人行道稍高处拍更干净，拒绝付费野生摄影。',
-            food: '附近吃一碗正宗重庆小面或豌杂面（¥10–15/人）当简餐。'
+            food: '拍完步行3分钟就是李子坝梁山鸡，刚好11:45错峰吃午饭！'
+          },
+          {
+            id: 'd2-f1', tag: '午', isFood: true, price: '人均 ¥75–90',
+            name: '午餐 · 李子坝梁山鸡（公园二鸡哥店）', navName: '李子坝梁山鸡(公园二鸡哥店)', navMode: '2',
+            lat: 29.5542, lng: 106.5396, time: '11:45', stay: '1小时',
+            img: 'images/food_hotpot2.jpg',
+            slope: '🍲 药膳江湖名菜', transit: '渝中区李子坝正街60号（李子坝站1号口旁，观景台步行3分钟）',
+            crowd: '【周五工作日11:45卡点避开周末2小时排队】阴雨冷天喝当归药膳红汤超暖胃！如不想吃大锅，备选大溪沟「鑫小面」或街边豆花饭。',
+            food: '必点：梁山鸡小锅 + 吸满汤汁的奶油芋儿与魔芋（小红书真实提醒：一定要点微微辣/少辣！）。'
           },
           {
             id: 'd2-3', tag: '3', name: '重庆中国三峡博物馆', navName: '重庆中国三峡博物馆', navMode: '1',
-            lat: 29.562057, lng: 106.550285, time: '12:30', stay: '1.8小时',
+            lat: 29.562057, lng: 106.550285, time: '13:05', stay: '1.6小时',
             img: 'images/08_museum.jpg',
             slope: '室内暖和避雨', transit: '乘轨道2号线体验沿江轻轨至牛角沱/曾家岩，步行10分钟',
             crowd: '【周五雨天绝配】免预约刷身份证直接进（16:30停入），暖和躲雨又能一站看懂巴蜀与重庆城市史。',
@@ -752,7 +872,7 @@
           },
           {
             id: 'd2-4', tag: '4', name: '重庆市人民大礼堂', navName: '重庆市人民大礼堂', navMode: '2',
-            lat: 29.561490, lng: 106.554130, time: '14:25', stay: '30分钟',
+            lat: 29.561490, lng: 106.554130, time: '14:45', stay: '25分钟',
             img: 'images/09_greathall.jpg',
             slope: '平地广场', transit: '三峡博物馆正对面步行2分钟',
             crowd: '重庆最具代表性的建筑地标之一，广场免费拍绿色琉璃瓦对称全景，几乎不挤。',
@@ -760,49 +880,67 @@
           },
           {
             id: 'd2-5', tag: '5', name: '重庆山城巷传统风貌区', navName: '重庆山城巷传统风貌区', navMode: '0',
-            lat: 29.550539, lng: 106.566618, time: '15:20', stay: '1.3小时',
+            lat: 29.550539, lng: 106.566618, time: '15:30', stay: '1.2小时',
             img: 'images/10_shancheng.jpg',
             slope: '上进下出 ↓', transit: '打车定位“领事巷/山城巷高处入口”（约10分钟，¥12）',
             crowd: '从高处一路下坡走悬崖栈道！细雨青石板+防空洞+红灯笼，比商业化的磁器口更有老重庆韵味。',
-            food: '半山有现做烫糕、手工汤圆和老茶摊。'
+            food: '半山有现做烫糕、手工汤圆和老茶摊，留点胃吃晚饭江湖菜。'
           },
           {
             id: 'd2-6', tag: '6', name: '十八梯传统风貌区', navName: '十八梯传统风貌区', navMode: '2',
             lat: 29.551245, lng: 106.572653, time: '17:00', stay: '1小时',
             img: 'images/11_shibati.jpg',
             slope: '回酒店超近', transit: '山城巷下方步行约10分钟衔接',
-            crowd: '18:00亮灯看层叠阶梯灯海，走完步行5分钟即可在较场口吃晚饭、回酒店放东西。',
-            food: '晚餐推荐较场口/八一好吃街周边地道重庆江湖菜（尖椒鸡、毛血旺、蹄花）。'
+            crowd: '18:00亮灯看层叠阶梯灯海，走完步行6分钟即可到达今晚的筒子楼江湖菜！',
+            food: '旁边八一好吃街只推荐浅尝一碗「好又来酸辣粉」，高价切果和预制烤串直接跳过。'
+          },
+          {
+            id: 'd2-f2', tag: '晚', isFood: true, price: '人均 ¥70–85',
+            name: '晚餐 · 聂发财重庆江湖菜（大同巷店）', navName: '聂发财重庆江湖菜(解放碑店)', navMode: '2',
+            lat: 29.556079, lng: 106.572327, time: '18:10', stay: '1.2小时',
+            img: 'images/food_laziji.jpg',
+            slope: '🥘 筒子楼江湖菜', transit: '渝中区民生路大同巷28号1-5号（十八梯步行约8分钟，距酒店步行3分钟）',
+            crowd: '【替代排200桌+溢价的杨记隆府】藏在老筒子楼里的宝藏江湖菜，锅气足、性价比高；纯苍蝇馆子党也可备选「石灰市毛记烧鸡公」。',
+            food: '必点：非遗麻辣/青花椒来凤鱼（活鱼现杀）、山城辣子鸡、发财酥肉、手工红糖糍粑。'
           },
           {
             id: 'd2-7', tag: '7', name: '重庆来福士广场（可选夜逛）', navName: '重庆来福士广场', navMode: '1',
-            lat: 29.564666, lng: 106.586812, time: '19:45', stay: '1小时',
+            lat: 29.564666, lng: 106.586812, time: '19:50', stay: '1小时',
             img: 'images/12_raffles.jpg',
             slope: '室内平层', transit: '轨道1号线小什字站或打车起步价',
-            crowd: '近距离打卡朝天门赛博“横向摩天楼”，下雨也能逛室内商场暖身；明天去对岸看全景更震撼！',
+            crowd: '饭后消食近看朝天门赛博“横向摩天楼”，下雨也能逛室内商场暖身；明天去对岸看全景更震撼！',
             food: '商场内咖啡甜品选择多，逛完早回酒店养足精神。'
           }
         ]
       },
       day3: {
         id: 'day3', label: 'Day 3 · 12.19 周六（多云 2–6°C → 晚返杭州）', short: 'D3', color: '#059669',
-        desc: '周六主动避开渝中人海：南岸龙门浩/下浩里 → 弹子石老街↓长嘉汇两江交汇 → 两江小渡替索道 → 返杭',
+        desc: '周六过江南岸避人海：龙门浩/下浩里(福煲砂锅) → 弹子石↓长嘉汇 → 两江小渡 → 朱氏胖子老火锅收尾返杭',
         stops: [
           {
             id: 'd3-1', tag: '1', name: '龙门浩老街 & 下浩里老街', navName: '龙门浩老街', navMode: '1',
-            lat: 29.555929, lng: 106.594891, time: '09:40', stay: '2.5小时',
+            lat: 29.555929, lng: 106.594891, time: '09:40', stay: '2.3小时',
             img: 'images/13_longmenhao.jpg',
             slope: '缓坡文艺老街', transit: '酒店退房寄行李，乘轨道6号线小什字坐1站过江到上新街站，步行6分钟',
             crowd: '周六10点前南岸极清静！龙门浩拍东水门大桥轻轨同框，无缝步行下浩里逛最美老重庆梯坎老街。',
-            food: '老街喝杯热咖啡晒太阳，中午就在上新街/南滨路吃地道江湖菜或豆花饭（比渝中少排很多队）。'
+            food: '上午茶歇推荐老街里的「悟饮门（盖碗咖啡）」或「喜悦合子茶馆」，老盖碗装拿铁极出片！'
+          },
+          {
+            id: 'd3-f1', tag: '午', isFood: true, price: '人均 ¥65–80',
+            name: '午餐 · 福煲砂锅（龙门浩/下浩里店）', navName: '福煲砂锅(龙门浩老街店)', navMode: '2',
+            lat: 29.5567, lng: 106.5951, time: '12:15', stay: '1小时',
+            img: 'images/food_chicken_pot.jpg',
+            slope: '🍲 热乎砂锅菜', transit: '南岸区龙门浩老街69-71号（就在老街内步行3分钟，零绕路）',
+            crowd: '周六降温到2–6°C，咕嘟冒热气的砂锅比江景西餐实在又暖胃！如想看江景洋楼环境，备选同在下浩里的「禾米雅榭·乡野小厨」。',
+            food: '必点：招牌肥肠砂锅、香辣鸡煲 + 老街甜品「阿亮凉糕 / 袁妈红豆汤」。'
           },
           {
             id: 'd3-2', tag: '2', name: '弹子石老街（顶层入口）', navName: '弹子石老街', navMode: '0',
-            lat: 29.579300, lng: 106.587800, time: '13:40', stay: '1.3小时',
+            lat: 29.579300, lng: 106.587800, time: '13:45', stay: '1.2小时',
             img: 'images/15_danzishi.jpg',
             slope: '顶层顺坡下 ↓', transit: '沿南滨路打车约10分钟，务必定位“弹子石老街顶部入口/王家大院”！',
             crowd: '【省腿秘诀】九级坡地千万别从江边往上爬！从顶层一路向下逛青砖牌坊与江景直达长嘉汇。',
-            food: '老街里有不少暖身中式茶饮和重庆特色小吃。'
+            food: '老街里顺路可尝老店「熊牛肉」或喝杯热茶。'
           },
           {
             id: 'd3-3', tag: '3', name: '长嘉汇购物公园观景平台', navName: '长嘉汇购物公园观景平台', navMode: '2',
@@ -810,24 +948,33 @@
             img: 'images/15b_chaotianmen.jpg',
             slope: '平层观景台', transit: '弹子石老街底部无缝步行2分钟',
             crowd: '全重庆最开阔的免费宝藏机位！正对朝天门来福士与长江嘉陵江“两江交汇”，天冷可进商场喝热饮等上船。',
-            food: '在长嘉汇喝杯热拿铁休整，等16:30去江边码头。'
+            food: '长嘉汇室内喝杯热饮休整，等16:25下江边码头。'
           },
           {
             id: 'd3-4', tag: '4', name: '弹子石码头 · 两江小渡（→ 洪崖洞）', navName: '弹子石码头', navMode: '2',
-            lat: 29.577800, lng: 106.584400, time: '16:35', stay: '船程20分钟',
+            lat: 29.577800, lng: 106.584400, time: '16:30', stay: '船程20分钟',
             img: 'images/16_ferry_night.jpg',
             slope: '水上渡江 ⛴️', transit: '长嘉汇下江边步行5分钟；票价¥15/人，提前在“愉客行水上观光游”或“大美重庆”小程序买票',
-            crowd: '【替代检修索道】12.7–12.21 长江索道检修停运！弹子石上船人比洪崖洞少很多，傍晚渡江看日落与初亮灯火超值（末班约17:50）。',
-            food: '下船抵达洪崖洞码头，距较场口酒店打车/步行约10分钟。',
+            crowd: '【替代检修索道】12.7–12.21 长江索道检修停运！弹子石上船人比洪崖洞少很多，傍晚渡江看日落亮灯超值（末班约17:50）。',
+            food: '下船抵达洪崖洞码头，步行5分钟就是90年代本地老火锅收尾！',
             ferryTo: [29.5632, 106.5795]
           },
           {
-            id: 'd3-5', tag: '5', name: '白象居（顺路快闪）→ 取行李返杭', navName: '白象居', navMode: '0',
-            lat: 29.555637, lng: 106.585034, time: '17:20', stay: '30分钟（选去）',
+            id: 'd3-f2', tag: '晚', isFood: true, price: '人均 ¥80–95',
+            name: '收尾晚餐 · 朱氏胖子烂火锅（临江路总店）', navName: '朱氏胖子烂火锅(洪崖洞店)', navMode: '2',
+            lat: 29.5612, lng: 106.5772, time: '17:10', stay: '1.2小时（选吃）',
+            img: 'images/20_hotpot.jpg',
+            slope: '🍲 90年代老字号', transit: '渝中区临江路6号（洪崖洞码头步行5分钟，吃完步行8分钟回酒店取行李去机场）',
+            crowd: '【17:10 提前吃零排队】本地土著吃了几十年的老店，临飞前再来顿正宗牛油火锅圆满收官！若航班早于20:00则跳过火锅直接回酒店拿行李。',
+            food: '必点：招牌一抿脱骨烂鸡爪、屠场毛肚、鸭肠（顺路可在大超市买桥头/秋霞正装底料带回杭州）。'
+          },
+          {
+            id: 'd3-5', tag: '5', name: '白象居（时间充裕快闪）→ 取行李返杭', navName: '白象居', navMode: '0',
+            lat: 29.555637, lng: 106.585034, time: '18:35', stay: '选去 → 赴机场',
             img: 'images/21_baixiangju.jpg',
-            slope: '平进连廊 / 返程', transit: '下船后如选21:00后航班可顺路去白象居+吃顿收尾火锅；18:45–19:15 回酒店拿行李出发去江北机场 T3 飞杭州',
-            crowd: '24层无电梯魔幻老楼，拍来福士与东水门大桥同框（请保持安静勿扰民）；若航班较早（20:00前）直接跳过回酒店取行李即可。',
-            food: '买重庆火锅底料伴手礼去正规大超市买桥头/秋霞/周君记，远离景区散装和“金西梅”。'
+            slope: '平进连廊 / 返程', transit: '18:45–19:15 回较场口酒店取行李出发去江北机场 T3，乘 20:30–22:15 航班直飞回杭州',
+            crowd: '24层无电梯魔幻老楼，拍来福士与东水门大桥同框（保持安静勿扰民）；若吃火锅较悠闲可直接省略，不赶飞机。',
+            food: '江北机场 T3 航站楼内也可补买地道重庆特产。'
           }
         ]
       }
@@ -980,7 +1127,7 @@
       routeLayer.clearLayers();
       Object.keys(markerMap).forEach(k => delete markerMap[k]);
 
-      const days = (activeTab === 'all' || activeTab === 'budget') ? Object.values(ITINERARY) : [ITINERARY[activeTab]];
+      const days = (activeTab === 'all' || activeTab === 'budget' || activeTab === 'food') ? Object.values(ITINERARY) : [ITINERARY[activeTab]];
       const boundsPts = [];
 
       days.forEach(day => {
@@ -998,15 +1145,16 @@
 
           const isSel = s.id === selectedId;
           const pinPx = isMobile() ? 24 : 28;
+          const pinBg = s.isFood ? '#ea580c' : day.color;
           const icon = L.divIcon({
             className: '',
-            html: `<div class="cq-pin ${isSel ? 'selected' : ''}" style="background:${day.color};">${s.tag}</div>`,
+            html: `<div class="cq-pin ${isSel ? 'selected' : ''}" style="background:${pinBg};">${s.tag}</div>`,
             iconSize: [pinPx, pinPx],
             iconAnchor: [pinPx / 2, pinPx / 2]
           });
-          const m = L.marker([s.lat, s.lng], { icon, zIndexOffset: isSel ? 900 : 100 }).addTo(routeLayer);
+          const m = L.marker([s.lat, s.lng], { icon, zIndexOffset: isSel ? 900 : (s.isFood ? 300 : 100) }).addTo(routeLayer);
 
-          if (!isMobile() && activeTab !== 'all' && activeTab !== 'budget') {
+          if (!isMobile() && activeTab !== 'all' && activeTab !== 'budget' && activeTab !== 'food') {
             m.bindTooltip(s.name.split('（')[0].split(' →')[0], {
               permanent: true, direction: 'top', offset: [0, -14], className: 'cq-label'
             });
@@ -1039,9 +1187,9 @@
         });
 
         if (day.id === 'day3') {
-          const southPart = day.stops.slice(0, 4).map(s => [s.lat, s.lng]);
+          const southPart = day.stops.slice(0, 5).map(s => [s.lat, s.lng]);
           L.polyline(southPart, { color: day.color, weight: 4, opacity: 0.88 }).addTo(routeLayer);
-          const returnPart = [[29.5632, 106.5795], [day.stops[4].lat, day.stops[4].lng]];
+          const returnPart = [[29.5632, 106.5795], ...day.stops.slice(5).map(s => [s.lat, s.lng])];
           L.polyline(returnPart, { color: day.color, weight: 3.5, dashArray: '4, 6', opacity: 0.78 }).addTo(routeLayer);
         } else {
           L.polyline(lineCoords, {
@@ -1068,8 +1216,18 @@
 
     function renderSidebar() {
       const isBudget = activeTab === 'budget';
-      document.getElementById('cardList').style.display = isBudget ? 'none' : 'flex';
+      const isFoodTab = activeTab === 'food';
+      document.getElementById('cardList').style.display = (isBudget || isFoodTab) ? 'none' : 'flex';
       document.getElementById('budgetPanel').classList.toggle('show', isBudget);
+      document.getElementById('foodPanel').classList.toggle('show', isFoodTab);
+
+      if (isFoodTab) {
+        document.getElementById('sheetHint').textContent = '🍜 必吃红榜 & 避雷黑榜';
+        document.getElementById('sideTitle').textContent = '🍜 大众点评 & 小红书严选美食与避雷';
+        document.getElementById('sideDesc').textContent = '6家顺路零绕路口碑餐厅 + 5大高频游客坑，已全部融入每日行程';
+        if (isMobile()) setSheetMode('list');
+        return;
+      }
 
       if (isBudget) {
         document.getElementById('sheetHint').textContent = '🏨 酒店推荐 & 2人预算';
@@ -1080,12 +1238,12 @@
       }
 
       if (activeTab === 'all') {
-        document.getElementById('sheetHint').textContent = '3天共18站 · 全核心地标';
-        document.getElementById('sideTitle').textContent = '3天2晚核心地标路线（两江半岛精华）';
-        document.getElementById('sideDesc').textContent = '不特种兵、零远途折返：点卡片定位并可一键唤起高德 App 导航';
+        document.getElementById('sheetHint').textContent = '3天共24站（含6家严选美食）';
+        document.getElementById('sideTitle').textContent = '3天2晚核心地标 + 严选美食路线';
+        document.getElementById('sideDesc').textContent = '橙色标为大众点评/小红书严选正餐，零绕路直接点按钮唤起高德导航';
       } else {
         const d = ITINERARY[activeTab];
-        document.getElementById('sheetHint').textContent = `${d.short} · 共${d.stops.length}站`;
+        document.getElementById('sheetHint').textContent = `${d.short} · 共${d.stops.length}站(含餐)`;
         document.getElementById('sideTitle').textContent = d.label;
         document.getElementById('sideDesc').textContent = d.desc;
       }
@@ -1100,11 +1258,12 @@
         }
         day.stops.forEach(s => {
           const isSel = s.id === selectedId;
+          const badgeBg = s.isFood ? '#ea580c' : day.color;
           html += `
-            <div class="stop-card ${isSel ? 'active' : ''}" data-id="${s.id}">
+            <div class="stop-card ${s.isFood ? 'is-food' : ''} ${isSel ? 'active' : ''}" data-id="${s.id}">
               <div class="thumb-wrap" data-zoom="${s.img}" data-cap="${s.name}">
                 <img src="${s.img}" alt="${s.name}" loading="lazy" />
-                <span class="badge-num" style="background:${day.color};">${s.tag}</span>
+                <span class="badge-num" style="background:${badgeBg};">${s.tag}</span>
               </div>
               <div class="card-body">
                 <div class="card-top">
@@ -1112,13 +1271,13 @@
                   <div class="card-time">${s.time}</div>
                 </div>
                 <div class="card-tags">
-                  <span class="tag">${s.stay}</span>
+                  ${s.isFood ? `<span class="tag tag-food">${s.price}</span>` : `<span class="tag">${s.stay}</span>`}
                   <span class="tag tag-green">${s.slope}</span>
                 </div>
                 <div class="card-tip">${s.crowd}</div>
                 <div class="card-extra">
-                  <div><strong>🚇 交通：</strong>${s.transit}</div>
-                  <div style="margin-top:4px;"><strong>🍜 吃喝：</strong>${s.food}</div>
+                  <div><strong>${s.isFood ? '📍 地址：' : '🚇 交通：'}</strong>${s.transit}</div>
+                  <div style="margin-top:4px;"><strong>${s.isFood ? '⭐ 必点：' : '🍜 吃喝：'}</strong>${s.food}</div>
                   <div class="card-actions">
                     <button class="btn-amap" onclick="event.stopPropagation();promptAmapNav('${s.navName}',${s.lat},${s.lng},'${s.navMode}')">📍 高德地图导航</button>
                     <button class="btn-ghost" onclick="event.stopPropagation();openLightbox('${s.img}','${s.name}')">🔍 大图</button>
